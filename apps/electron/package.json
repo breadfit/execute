@@ -1,0 +1,43 @@
+{
+  "name": "@todo/electron",
+  "productName": "Todo Electron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Todo List (Electron)",
+  "author": "duck3x",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:app": "vite build && node scripts/build-main.mjs",
+    "start": "npm run build:app && electron .",
+    "build": "npm run build:app && electron-builder --mac",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "build": {
+    "appId": "com.duck3x.TodoElectron",
+    "productName": "Todo Electron",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "icon": "../../assets/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false
+    }
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@todo/core": "^1.0.0"
+  }
+}
